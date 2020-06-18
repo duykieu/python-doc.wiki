@@ -30,9 +30,20 @@ PyPy
 
 Mỗi một cách triển khai sẽ khác nhau theo cách nào đó từ ngôn ngữ cũng như tài liệu này, hoặc giới thiệu một thông tin cụ thể nào đó ngoài tài liệu chuẩn của Python. Vì vậy hãy tham khảo chính xác và cụ thể những gì mà bạn muốn. 
 
+## 1.2 Ký hiệu
 
+Các mô tả về phân tích từ vựng và cú pháp sử dụng ký hiệu ngữ pháp BNF đã sửa đổi theo phong cách như sau:
+````
+name      ::=  lc_letter (lc_letter | "_")*
+lc_letter ::=  "a"..."z"
+````
+Dòng đầu tiên cho biết rằng một `name` là một `lc_letter` theo sau bởi một 0 hoặc nhiều hơn một `lc_letter` hoặc gạch chân (underscore). Một `lc_letter` lần lượt là bất kỳ ký tự nào từ `'a'` đến `'z'`. (Quy tắc này thực ra được tuân thủ cho các tên được xác định trong quy tắc từ vựng và ngữ pháp trong tài liệu này). 
 
+Mỗi quy tắc bắt đầu với một tên (đó là tên được định nghĩa bởi quy tắc) và ký hiệu `::=`. một gạch đứng (`\`) được dùng để ngăn cách thay thế; đó là toán tử ràng buộc ít nhất trong ký hiệu này. Một dấu sao (`*`) nghĩa là 0 hoặc nhiều lần lặp lại của đối tượng phía trước; Tương tự như vậy, một dấu cộng (`+`) nghĩa là một hoặc nhiều lần lặp lại, và một cụm từ kèm bên trong dấu ngoặc vuông (`[ ]`) nghĩa là 0 hoặc một lần xảy ra (nói cách khác, cụm từ kèm theo này là tuỳ chọn). Dấu `*` và `+` sẽ liên kết càng chặt chẽ càng tốt; ngoặc đơn dùng để nhóm. Chuỗi ký tự được kèm trong dấu ngoặc kép. Khoảng cách chỉ có ý nghĩa để phân cách cú pháp. Quy tắc thường nằm trên cùng một dòng; quy tắc có nhiều cách thay thế, có thể được định dạng thay thế với mỗi dòng sau dòng đầu tiên với dấu ngăn cách đứng.
 
+Trong các định nghĩa từ vựng (như ví dụ trên), hai quy ước nữa được sử dụng: Hai chuỗi ký tự ngăn cách bởi dấu ba chấm nghĩa là một lựa chọn trong số các ký tự trong khoảng được cho. Một cụm từ nằm giữa hai dấu ngoặc nhọn (`<...>`) cho biết chú thích chính thức của ký hiệu được định nghĩa. Ví dụ: điều này có thể được sử dụng để mô tả khái niệm "ký tự điều khiển", nếu cần.
+
+Mặc dù các ký hiệu được sử dụng hầu hết là giống nhau, nhưng cũng có những khác biệt lớn giữa nghĩa của từ vựng và định nghĩa cú pháp: một định nghĩa từ vựng hoạt động trên các ký tự riêng lẻ của đầu vào, trong khi định nghĩa cú pháp hoạt động trên luồng mã thông báo được tạo bởi phân tích từ vựng. Tất cả cách dùng của BNF trong chương tiếp theo ("Phân tích từ vựng" là các định nghĩa từ vựng; sử dụng trong các chương tiếp theo là định nghĩa cú pháp.
 
 
 
